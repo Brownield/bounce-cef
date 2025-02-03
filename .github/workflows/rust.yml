@@ -21,14 +21,14 @@ jobs:
         Write-Output "CEF_PATH=${env:TEMP}/cef" >> ${env:GITHUB_ENV}
     - name: DirectX SDK cache
       id: dx-cache
-      uses: actions/cache@v2
+      uses: actions/cache@v4
       with:
         path: ${{ env.DX_SDK_DIR }}
         key: directx
 
     - name: CEF static library cache
       id: cef-cache
-      uses: actions/cache@v2
+      uses: actions/cache@v4
       with:
         path: ${{ env.CEF_PATH }}
         key: libcef
@@ -56,12 +56,12 @@ jobs:
         toolchain: nightly-2022-11-06-i686
         override: true
 
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
     - name: Build client
       run: cargo build --release --package client --no-default-features
       shell: bash
 
-    - uses: actions/upload-artifact@v2
+    - uses: actions/upload-artifact@v4
       with:
         name: client.dll
         path: target/release/client.dll
